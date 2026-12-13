@@ -27,7 +27,9 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t ghcr.io/${GITHUB_REPOSITORY,,}:latest .
+          docker build \
+            --label "org.opencontainers.image.source=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
+            -t ghcr.io/${GITHUB_REPOSITORY,,}:latest .
 
       - name: Push Docker image
         run: |
