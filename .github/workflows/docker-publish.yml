@@ -29,8 +29,8 @@ jobs:
         run: |
           docker build \
             --label "org.opencontainers.image.source=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
-            -t ghcr.io/${GITHUB_REPOSITORY,,}:latest .
+            -t ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/flask:latest .
 
       - name: Push Docker image
         run: |
-          docker push ghcr.io/${GITHUB_REPOSITORY,,}:latest
+          docker push ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/flask:latest
